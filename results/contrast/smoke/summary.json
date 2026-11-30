@@ -1,0 +1,44 @@
+{
+  "tag": "smoke",
+  "n_docs": {
+    "us_caselaw": 5,
+    "us_statutes": 5,
+    "us_regulation": 5,
+    "contracts": 5,
+    "eu_law": 5,
+    "echr": 5,
+    "lay_legal": 5,
+    "web": 5,
+    "wikipedia": 5,
+    "biomed": 5,
+    "science": 5,
+    "qa_forum": 5,
+    "patents": 5
+  },
+  "layers": {
+    "6": {
+      "n_scored": 12716,
+      "n_auroc_gt_0.9": 9,
+      "n_auroc_gt_0.8": 54,
+      "null_max_auroc": 0.6947619047619049,
+      "null_p999_auroc": 0.6682309523809532,
+      "null_mean_auroc": 0.49994019532946876
+    },
+    "12": {
+      "n_scored": 14410,
+      "n_auroc_gt_0.9": 7,
+      "n_auroc_gt_0.8": 75,
+      "null_max_auroc": 0.7033333333333334,
+      "null_p999_auroc": 0.6644590476190517,
+      "null_mean_auroc": 0.494421962261657
+    },
+    "19": {
+      "n_scored": 14695,
+      "n_auroc_gt_0.9": 14,
+      "n_auroc_gt_0.8": 98,
+      "null_max_auroc": 0.719047619047619,
+      "null_p999_auroc": 0.6760733333333433,
+      "null_mean_auroc": 0.5046142354866411
+    }
+  }
+}

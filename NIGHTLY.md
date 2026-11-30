@@ -13,7 +13,7 @@ specific to legal text, and are they concept-like or surface-like? See `.researc
 The environment is activated by `nightly/env.sh` (conda env `legal-sae`). All scripts take paths from `src/paths.py`.
 
 ## T0: Smoke test of the pipeline inside the nightly sandbox
-status: todo
+status: blocked
 independent: no
 max_runtime: 30m
 
@@ -32,6 +32,7 @@ all 13 categories with `kept: 5`; `results/contrast/smoke/summary.json` exists w
 **Report:** the device, the sanity table (L0 / FVU per layer), and wall time per stage.
 
 ### Attempts
+- 2026-11-30 s1: failed — sandbox has no Metal GPU (`mps available: False`), so the scripts fell back to CPU; all 3 stages otherwise passed (39 s / 172 s / 38 s). Needs the human to enable GPU in the sandbox or accept CPU.
 
 ## T1: Full SAE-code extraction (500 docs × 13 categories)
 status: todo
