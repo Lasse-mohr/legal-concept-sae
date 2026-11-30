@@ -13,7 +13,7 @@ specific to legal text, and are they concept-like or surface-like? See `.researc
 The environment is activated by `nightly/env.sh` (conda env `legal-sae`). All scripts take paths from `src/paths.py`.
 
 ## T0: Smoke test of the pipeline inside the nightly sandbox
-status: blocked
+status: todo
 independent: no
 max_runtime: 30m
 
