@@ -22,7 +22,7 @@
       "n_auroc_gt_0.8": 54,
       "null_max_auroc": 0.6947619047619049,
       "null_p999_auroc": 0.6682309523809532,
-      "null_mean_auroc": 0.49994019532946876
+      "null_mean_auroc": 0.49993952126305075
     },
     "12": {
       "n_scored": 14410,
@@ -30,7 +30,7 @@
       "n_auroc_gt_0.8": 75,
       "null_max_auroc": 0.7033333333333334,
       "null_p999_auroc": 0.6644590476190517,
-      "null_mean_auroc": 0.494421962261657
+      "null_mean_auroc": 0.49442199530749154
     },
     "19": {
       "n_scored": 14695,
