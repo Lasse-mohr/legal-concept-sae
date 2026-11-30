@@ -8,19 +8,111 @@ task marked `independent: yes`.
 Fields: `status: todo | running | done | blocked` · `independent: yes | no` (default no) ·
 `max_runtime:` per computation, e.g. `30m`, `12h` (default 1h).
 
-<!-- Copy this block for each task. Keep the spec tight enough that a careful colleague
-     could do it without asking you anything. -->
+Project context: are any Gemma Scope SAE latents (gemma-2-2b, residual, 16k, canonical L0, layers 6/12/19)
+specific to legal text, and are they concept-like or surface-like? See `.research-notes.md` (2026-11-30).
+The environment is activated by `nightly/env.sh` (conda env `legal-sae`). All scripts take paths from `src/paths.py`.
 
-## T1: <short title>
+## T0: Smoke test of the pipeline inside the nightly sandbox
+status: todo
+independent: no
+max_runtime: 30m
+
+**Question:** Does the pipeline run inside the nightly sandbox (offline, MPS, writes only in the worktree)?
+**Inputs:** `data/raw/models/` (gemma-2-2b, Gemma Scope L6/12/19), `data/raw/corpus/*.jsonl`, `data/raw/neuronpedia/`.
+**Do:** run, in this order, from the worktree root:
+1. `python scripts/check_sae_sanity.py`
+2. `python scripts/extract_sae_codes.py --docs-per-cat 5 --tag smoke`
+3. `python scripts/contrast.py --tag smoke`
+Time each stage.
+**Must not:** change any script, or any argument other than `--tag smoke` / `--docs-per-cat 5` as given. Must not
+fall back to CPU without reporting it as a deviation. If something fails because of the sandbox (e.g. no MPS, a
+write outside the worktree), report the exact error. Do not work around it by editing scripts.
+**Done when:** step 1 prints `overall: OK` with `device: mps`; `results/extract_sae_codes/smoke/skipped.json` lists
+all 13 categories with `kept: 5`; `results/contrast/smoke/summary.json` exists with all three layers.
+**Report:** the device, the sanity table (L0 / FVU per layer), and wall time per stage.
+
+### Attempts
+
+## T1: Full SAE-code extraction (500 docs × 13 categories)
+status: todo
+independent: no
+max_runtime: 6h
+
+**Question:** Produce sparse SAE codes at sampled positions for 500 docs in each of the 13 categories.
+**Inputs:** as T0.
+**Do:** run `python scripts/extract_sae_codes.py --tag full` **detached** (expected ~2.5 h on MPS), with the defaults:
+500 docs/category, window 2048, min-len 256, skip-first 8, K=128, layers 6 12 19, seed 0. The script is resumable
+per category: if it was killed, rerunning the same command continues where it stopped.
+**Must not:** change any of those arguments, the corpus, or the category list. Do not lower the number of docs to finish faster.
+**Done when:** `results/extract_sae_codes/full/codes/L{6,12,19}_{category}.npz` exist for all 13 categories (39 files)
+and `results/extract_sae_codes/full/skipped.json` covers all 13 categories.
+**Report:** a table per category with kept / scanned / too_short (from `skipped.json`), plus mean L0 per layer
+(from the log). Flag any category with fewer than 500 kept docs.
+
+### Attempts
+
+## T2: Document-level contrast (legal vs non-legal)
 status: todo
 independent: no
 max_runtime: 1h
 
-**Question:** what this step should answer, in one sentence.
-**Inputs:** paths under `data/raw/` (read-only), earlier results, model names (pre-downloaded).
-**Do:** the concrete steps / fixed choices.
-**Must not:** choices the agent may not change (sample sizes, metrics, models, ...).
-**Done when:** the artefact + the check that it is right.
-**Report:** the one table/figure you want to look at in the morning.
+**Question:** Which latents fire specifically on legal documents, and in which legal subcategories?
+**Inputs:** `results/extract_sae_codes/full/` (from T1).
+**Do:** run `python scripts/contrast.py --tag full`.
+**Must not:** change the metric (category-balanced AUROC of per-doc firing fraction), the weighting, the 1% legal-doc
+filter, or the top-50 setting.
+**Done when:** `results/contrast/full/{latents_L*.parquet, catmeans_L*.parquet, top50_L*.md, summary.json}` and
+`figures/contrast/full/heatmap_top50_L*.png` exist for all three layers.
+**Report:**
+- A table per layer: number of scored latents, AUROC > 0.9, AUROC > 0.8, permutation null max / 99.9th percentile.
+- Number of top-50 latents per layer whose AUROC on positions < 256 (`auroc_early`) is more than 0.1 lower than `auroc`.
+- Path to the L19 heatmap.
+- The top 10 L19 latents with AUROC, best category and Neuronpedia label.
+
+### Attempts
+
+## T3: Exploratory read of the top legal-specific latents
+status: todo
+independent: no
+max_runtime: 1h
+
+**Question:** What kinds of latents are the most legal-specific ones? This is exploratory: describe what is there,
+with no hypothesis to confirm.
+**Inputs:** `results/contrast/full/` (T2) and `results/extract_sae_codes/full/` (T1); corpus texts in `data/raw/corpus/`.
+**Do:**
+1. Write `scripts/explore_top_latents.py`. For each of the top 50 latents at L12 and the top 50 at L19 (by AUROC), it
+   prints up to 20 contexts (±12 tokens, the firing token marked) drawn from the stored codes and spread across
+   categories (high-activation examples first, at most one per doc).
+2. Read them and label each latent with exactly one of: `surface/format` · `legal vocabulary` · `legal concept` ·
+   `procedure/structure` · `other`. Add a one-line justification based on **our** contexts. The Neuronpedia label is
+   a second opinion only; note when you disagree with it.
+3. Without any prior hypothesis, list up to 10 latents or patterns that surprised you (for example latents shared by
+   lay_legal and caselaw but not contracts, patents behaving like legal text, latents specific to one jurisdiction).
+Save `results/explore_top_latents/labels.csv` (layer, latent, auroc, label, justification, neuronpedia, agrees_with_neuronpedia).
+**Must not:** use a different set of latents or a different label set. Do not drop latents that are hard to label (use `other`).
+**Done when:** `labels.csv` has 100 rows, all labelled.
+**Report:** label × layer count table, plus the ~10 most interesting latents (layer/latent, label, 1 line each).
+
+### Attempts
+
+## T4: Depth test: is an L19 legal latent already legal-specific at L6?
+status: todo
+independent: no
+max_runtime: 1h
+
+**Question:** Which top L19 legal latents have no legal-specific lexical counterpart at L6 (concept candidates)?
+**Inputs:** `results/extract_sae_codes/full/codes/` (T1), `results/contrast/full/latents_L{6,19}.parquet` (T2),
+`results/explore_top_latents/labels.csv` (T3).
+**Do:** write `scripts/depth_test.py`. Positions are sampled once per doc and shared across layers, so codes at
+L6 and L19 align on (doc_idx, pos). For each of the top 50 L19 latents (by AUROC):
+1. Find its best L6 partner: the L6 latent with the highest Jaccard index of firing over all sampled (doc, pos)
+   positions (|both fire| / |either fires|).
+2. Look up the partner's AUROC in `latents_L6.parquet` (unscored partners count as AUROC 0.5).
+3. Call the L19 latent a **concept candidate** if its partner's AUROC < 0.7.
+Save `results/depth_test/partners.csv` (l19_latent, l19_auroc, l6_partner, jaccard, l6_auroc, concept_candidate, t3_label)
+and a scatter `figures/depth_test/l19_vs_l6_partner_auroc.png` (x = L19 AUROC, y = partner L6 AUROC, line at y = 0.7).
+**Must not:** change the similarity measure (Jaccard, top-1 partner), the 0.7 cutoff, or the set of latents.
+**Done when:** `partners.csv` has 50 rows and the figure exists.
+**Report:** number of concept candidates; the scatter path; a list of the candidates with their T3 label and Neuronpedia label.
 
 ### Attempts
