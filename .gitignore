@@ -1,0 +1,6 @@
+data/raw/
+results/**/codes/
+nightly/logs/
+__pycache__/
+*.pyc
+.DS_Store
