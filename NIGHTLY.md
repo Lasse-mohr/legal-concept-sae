@@ -125,7 +125,7 @@ and a scatter `figures/depth_test/l19_vs_l6_partner_auroc.png` (x = L19 AUROC, y
 - 2026-12-01 s5: done — wrote depth_test.py (Jaccard top-1 L6 partner over 832k aligned positions, CPU 23 s); 2/50 concept candidates (L19/7936, 1985, both T3 surface/format); weak overlaps (median Jaccard 0.19) suggest partners are shared legal register, not lexical twins.
 
 ## T5: Token baseline: how much of a legal latent's firing do the local tokens explain?
-status: todo
+status: done
 independent: no
 max_runtime: 1h
 
@@ -184,6 +184,7 @@ Neuronpedia labels; the 5 most lexical L19 latents; one line on whether the T3 "
 the "vocabulary" ones.
 
 ### Attempts
+- 2026-12-02 s1: done — wrote token_baseline.py (CPU, 159 s; token check 0 mismatches, 150 rows, 0 NaN); mean auroc_n3 L6/12/19 = 0.88/0.81/0.82; candidates 3/23/22; T3 concepts 0.78 vs vocabulary 0.84 at both L12 and L19.
 
 ## T6: Co-embed the L19 concept–document graph: CA vs node2vec vs ProNE
 status: todo
