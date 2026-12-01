@@ -184,3 +184,72 @@ Neuronpedia labels; the 5 most lexical L19 latents; one line on whether the T3 "
 the "vocabulary" ones.
 
 ### Attempts
+
+## T6: Co-embed the L19 concept–document graph: CA vs node2vec vs ProNE
+status: todo
+independent: yes
+max_runtime: 2h
+
+**Question:** Which network-embedding method best preserves the doc–latent bipartite structure once it is
+reduced to a 2D PaCMAP map?
+**Inputs:** T1 codes `results/extract_sae_codes/full/codes/L19_*.npz` + `docs.parquet`; T2 `results/contrast/full/latents_L19.parquet`.
+**Do:** write `scripts/embed_bipartite.py`.
+1. Graph: nodes = all 6,500 docs + every L19 latent that T2 scored (non-NaN `auroc`). Edge (d, j) with weight
+   f[d, j] (per-doc firing fraction, built as in `contrast.freq_matrix`) wherever f > 0.
+2. Held-out split (seed 0): remove 10% of edges at random, but never a node's last edge. Negatives: the same
+   number of random (doc, latent) pairs with f = 0. All embeddings below are fitted on the train graph only.
+3. Three methods, each giving 32-d vectors for docs and latents in one shared space:
+   - **CA**: correspondence analysis. Truncated SVD (randomized, seed 0) of D_r^-½ A D_c^-½. Drop the trivial
+     first component and use row/column principal coordinates.
+   - **node2vec**: write it in torch and run it through gpu-run. Walks weighted by f, p = 1, q = 0.5, 10 walks per
+     node, length 40, window 5, 5 negatives, 1 epoch, seed 0.
+   - **ProNE** (Zhang et al. 2019): sparse-matrix-factorisation step (tSVD of the log-transformed proximity matrix)
+     followed by spectral propagation (Chebyshev order 10, μ = 0.2, θ = 0.5), on the symmetric bipartite adjacency.
+4. For each method: L2-normalise the rows, then run one PaCMAP (`pacmap` 0.9.1, installed) on docs and latents
+   together (n_neighbors = 10, seed 0) → 2D.
+5. Score: AUROC of negative Euclidean distance for held-out edges vs negatives, **in 2D** (primary) and in
+   32-d (cosine, secondary). The winner is the method with the highest 2D AUROC.
+6. Refit every method on the **full** graph (same settings) and save the 2D coordinates for T7.
+Save `results/embed_bipartite/{scores.csv, coords_<method>.parquet (node_type, id, x, y), nodes.parquet}`
+and `figures/embed_bipartite/small_multiples.png`, which has one panel per method (full graph), drawn as follows:
+   - Docs use Okabe-Ito colours: the 7 legal sources are filled circles in orange, sky blue, bluish green,
+     yellow, blue, vermillion and reddish purple. The 6 non-legal sources are hollow squares that reuse the
+     first 6 of those colours.
+   - Latents are small grey-edged diamonds coloured by T2 AUROC on a diverging scale centred on 0.5.
+**Must not:** tune any hyperparameter (dims, p/q, walk settings, ProNE μ/θ/order, PaCMAP settings) or use the
+held-out edges for anything except scoring. Must not change the node set or the edge definition. If a method
+fails, report the error and score the others. Do not swap in a different method.
+**Done when:** `scores.csv` has 3 rows (method, auroc_2d, auroc_hd, n_train_edges, n_test_edges, seconds),
+3 full-graph coordinate files exist, and the figure exists.
+**Report:** the scores table with the winner marked; the figure path; node and edge counts; one line on what the
+winner's map shows (legal vs non-legal separation, subcategory islands, where high-AUROC latents sit).
+
+### Attempts
+
+## T7: Interactive d3 viewer of the concept–document map
+status: todo
+independent: no
+max_runtime: 1h
+
+**Question:** Build a zoomable map of T6's winning layout that you can explore: what is each node, and what is
+it connected to?
+**Inputs:** T6 `coords_<winner>.parquet`, `nodes.parquet`, `scores.csv`; T2 `latents_L19.parquet`; Neuronpedia
+`data/raw/neuronpedia/19-gemmascope-res-16k.parquet` (`description`); corpus texts (load as
+`explore_top_latents.py` does); `data/raw/vendor/d3.v7.min.js` (d3 v7.9.0).
+**Do:** write `scripts/build_network_viewer.py`, which writes one self-contained `figures/build_network_viewer/index.html`:
+- d3 inlined from the vendored file, and data inlined as JSON. No external URLs.
+- Canvas rendering with d3-zoom (pan and zoom; point size fixed in screen pixels). Same colour and shape scheme
+  as T6, with a legend and an AUROC colour bar.
+- Click a doc → side panel with id, source, the first 600 characters of text, and its top 10 latents by f
+  (with Neuronpedia labels). Click a latent → id, Neuronpedia label, AUROC, best category, and its top 10 docs.
+  Either way, draw lines to the node's top 20 neighbours by f and dim everything else. Click empty space to reset.
+- Search box: matches latent id or Neuronpedia text, and centres and zooms on the hits.
+- Clicking a legend entry hides or shows that source (and all latents, via a "latents" entry).
+**Must not:** use a layout other than T6's winner, or load anything from the network. Must not drop nodes to
+make the file smaller. If it is over 50 MB, shorten the text excerpts and report it.
+**Done when:** `index.html` exists; it contains no `src=`/`href=` pointing to an http(s) URL; the embedded JSON
+parses and has the same node count as `nodes.parquet`; and the inline script passes `node --check` (skip this
+check if node isn't installed, and say so).
+**Report:** the path, the file size, node and edge counts, and anything that was cut or simplified.
+
+### Attempts
