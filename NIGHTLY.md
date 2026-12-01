@@ -229,7 +229,7 @@ winner's map shows (legal vs non-legal separation, subcategory islands, where hi
 - 2026-12-02 s2: done — wrote embed_bipartite.py (21,895 nodes, 20.4M edges, 2.04M held out; MPS, 4.7 min); 2D AUROC CA 0.631 (winner) / ProNE 0.608 / node2vec 0.543; 32-d ProNE best (0.819); PaCMAP separates docs from latents for node2vec/ProNE.
 
 ## T7: Interactive d3 viewer of the concept–document map
-status: todo
+status: done
 independent: no
 max_runtime: 1h
 
@@ -255,3 +255,4 @@ check if node isn't installed, and say so).
 **Report:** the path, the file size, node and edge counts, and anything that was cut or simplified.
 
 ### Attempts
+- 2026-12-02 s3: done — wrote build_network_viewer.py → figures/build_network_viewer/index.html (11.4 MB, CA layout, 21,895 nodes, top-20 neighbours each); all done-when checks pass (node v26.7.0); driven in a node DOM-stub smoke test (headless Chromium is blocked by the sandbox), so it has not been looked at in a real browser.

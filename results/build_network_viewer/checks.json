@@ -1,0 +1,22 @@
+{
+  "size_bytes": 11413303,
+  "url_src_href_matches": 0,
+  "json_nodes": 21895,
+  "nodes_parquet": 21895,
+  "json_node_count_ok": true,
+  "n_script_blocks": 3,
+  "node_check_app": "ok",
+  "node_check_d3": "ok",
+  "node_version": "v26.7.0",
+  "stats": {
+    "method": "ca",
+    "n_nodes": 21895,
+    "n_docs": 6500,
+    "n_latents": 15395,
+    "n_graph_edges": 20370671,
+    "n_neighbour_links": 437900,
+    "n_unique_drawable_edges": 413753,
+    "n_latents_without_label": 0
+  },
+  "seconds": 19.0
+}

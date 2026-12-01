@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "draw_calls_initial": 146162,
+  "sub": "CA layout (T6 winner, 2D AUROC 0.6313) · 6,500 docs · 15,395 latents · 20,370,671 edges in the graph",
+  "legend_rows": 14,
+  "colourbar_ticks": 6,
+  "initial_panel": "Click a doc or latent to see what it is and its strongest co",
+  "doc": {
+    "head": "us_caselaw-17",
+    "n_list": 10,
+    "text_len": 600,
+    "first_item": "latent 8518 · AUROC 0.929 · references to legal claims and obligations related to discrimination and contractual issues  f=0.8359"
+  },
+  "latent": {
+    "head": "L19 latent 0",
+    "n_list": 10,
+    "panel": "L19 latent 0references to legal jurisdictions or court-related termsT2 AUROC (legal vs non-legal): 0.508best category: wikipediatop 10 docs by f (of 20 drawn):wikipedia-209887 (wikipedia)   f=0.1094wikipedia-17628 (wikip",
+    "first_item": "wikipedia-209887 (wikipedia)   f=0.1094"
+  },
+  "click_on_node": "us_regulation-52.342",
+  "click_on_node_expected": "us_regulation-52.342",
+  "click_empty_resets": true,
+  "list_click_selects": "wikipedia-39786",
+  "search_id": "1 latent matchlatent 7936 · AUROC 0.923 · legal terminology and jargon related t",
+  "search_text": "46 latents matchlatent 8518 · AUROC 0.929 · references to legal claims and oblig",
+  "search_text_expected": 46,
+  "legend_hide_latents": {
+    "row_off": true,
+    "hit_is_doc_or_none": true
+  },
+  "legend_show_again": true,
+  "draw_calls_total": 1192573
+}
