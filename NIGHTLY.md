@@ -77,7 +77,7 @@ filter, or the top-50 setting.
 - 2026-12-01 s3: done — ran `contrast.py --tag full` unchanged (CPU, 5.5 min); all outputs for L6/12/19; AUROC>0.9: 15/6/19, null max ≈0.52; early-pos drop confounded by fewer positions (median 35/128).
 
 ## T3: Exploratory read of the top legal-specific latents
-status: todo
+status: done
 independent: no
 max_runtime: 1h
 
@@ -99,6 +99,7 @@ Save `results/explore_top_latents/labels.csv` (layer, latent, auroc, label, just
 **Report:** label × layer count table, plus the ~10 most interesting latents (layer/latent, label, 1 line each).
 
 ### Attempts
+- 2026-12-01 s4: done — wrote explore_top_latents.py (20 contexts/latent, round-robin over categories), hand-labelled all 100; concept 38 / procedure 19 / surface 24 / vocabulary 12 / other 7; labels.csv has 100 rows.
 
 ## T4: Depth test: is an L19 legal latent already legal-specific at L6?
 status: todo
