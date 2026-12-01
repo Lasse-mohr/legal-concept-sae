@@ -1,3 +1,0 @@
-{"task": "T1", "pid": 96247, "started": "2026-11-30T23:00:28Z", "max_runtime": "6h",
- "log": "nightly/logs/T1-extract-full.log",
- "collect": "Check results/extract_sae_codes/full/codes has 39 L{6,12,19}_{cat}.npz and skipped.json covers 13 categories; report per-category kept/scanned/too_short table + mean L0 per layer from the log, flag categories <500 kept. If killed/incomplete, rerun the same command (resumable) via gpu-run --detach."}

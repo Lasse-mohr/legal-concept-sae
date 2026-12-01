@@ -36,7 +36,7 @@ all 13 categories with `kept: 5`; `results/contrast/smoke/summary.json` exists w
 - 2026-11-30 s1 (rerun after requeue): done — ran through `gpu-run --detach` on MPS; sanity OK, 13×kept 5, summary with L6/12/19; wall 12 s / 61 s / 23 s; MPS contrast counts identical to the CPU run.
 
 ## T1: Full SAE-code extraction (500 docs × 13 categories)
-status: running
+status: done
 independent: no
 max_runtime: 6h
 
@@ -53,6 +53,7 @@ and `results/extract_sae_codes/full/skipped.json` covers all 13 categories.
 
 ### Attempts
 - 2026-12-01 s1: running — launched `extract_sae_codes.py --tag full` detached via `gpu-run --detach` (PID 96247, device=mps, default args); see `nightly/running.json`.
+- 2026-12-01 s2: done — job finished cleanly (~65 min on MPS); 39 npz present and verified, all 13 categories kept 500; mean L0 70.6/86.3/77.5 (L6/12/19).
 
 ## T2: Document-level contrast (legal vs non-legal)
 status: todo
