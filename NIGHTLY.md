@@ -123,3 +123,64 @@ and a scatter `figures/depth_test/l19_vs_l6_partner_auroc.png` (x = L19 AUROC, y
 
 ### Attempts
 - 2026-12-01 s5: done — wrote depth_test.py (Jaccard top-1 L6 partner over 832k aligned positions, CPU 23 s); 2/50 concept candidates (L19/7936, 1985, both T3 surface/format); weak overlaps (median Jaccard 0.19) suggest partners are shared legal register, not lexical twins.
+
+## T5: Token baseline: how much of a legal latent's firing do the local tokens explain?
+status: todo
+independent: no
+max_runtime: 1h
+
+**Question:** Is a legal latent just a word detector, or does it respond to something that the words alone don't
+give away?
+
+**Idea:** If a latent were a pure word detector, we could predict where it fires from a lookup table alone: "at the
+token *notice*, it fired 90% of the time". We build that table from half of the legal docs and use it to predict
+firing in the other half. If the table predicts well, the latent is (close to) lexical. If it predicts poorly, the
+latent depends on more than the last few tokens: a concept candidate, or a genre/register latent (the density filter
+in step 6 separates the two).
+
+**Worked example**, at the position t of the token *notice* in "… by giving thirty days written notice …":
+- n = 1, the context is ("notice")
+- n = 2, the context is ("written", "notice")
+- n = 3, the context is ("days", "written", "notice")
+The window always ends at the current token t and slides along with it. n only sets how far back it reaches. We
+never look at tokens after t: the model can't see them either.
+
+**How the table works (n = 3 as an example):** go through every sampled position in the train docs. For each
+context (e.g. "days written notice"), count how many times it occurs (N) and how many times the latent fired there
+(k). Its predicted firing probability is k / N, a plain empirical frequency. To predict a test position, look up
+its context in that table.
+
+**Backoff:** most 3-token contexts are rare, so many test positions have a context that was seen 0–2 times in train,
+and k / N is then meaningless. In that case drop the earliest token and use the 2-token context ("written notice"),
+then the single token ("notice"). If even the single token has been seen fewer than 3 times, use the latent's overall
+firing rate.
+
+**Score:** for each latent, the AUROC of these predictions against whether it actually fired at the test positions.
+1.0 means the local tokens fully determine where it fires. 0.5 means they say nothing.
+
+**Inputs:** T1 codes + `docs.parquet`; T2 `latents_L{6,12,19}.parquet`; T3 `labels.csv`; corpus texts in `data/raw/corpus/`;
+the gemma-2-2b tokenizer (offline).
+**Do:** write `scripts/token_baseline.py`.
+1. Latents: the top 50 at L12 and at L19 (the T3 sets), plus the top 50 at L6 as a reference for what "lexical"
+   looks like.
+2. Re-tokenise the docs as `explore_top_latents.py` does. Assert that the stored `token_id` matches at every sampled
+   position.
+3. Use legal docs only. Split the docs 50/50 into train and test (seed 0, stratified by category). Never split by
+   position, or the same doc's phrasing would leak into the test half.
+4. For n = 1, 2, 3, build the table on train as above (backoff at < 3 occurrences) and score the test positions, giving
+   `auroc_n1/n2/n3`. Set NaN if the latent fires fewer than 50 times in the test half.
+5. Secondary: `auroc_n3_all`, the same procedure over all docs (legal and non-legal).
+6. `legal_density` = the share of legal positions where the latent fires.
+   `concept_candidate` = `auroc_n3 < 0.80` and `legal_density < 0.20` (the tokens also predict dense register
+   latents poorly).
+Save `results/token_baseline/scores.csv` (layer, latent, legal_auroc, t3_label, legal_density, n_pos_test,
+auroc_n1, auroc_n2, auroc_n3, auroc_n3_all, concept_candidate) and `figures/token_baseline/auroc_n3_by_label.png`
+(`auroc_n3` by T3 label, panels for L12/L19, with the L6 median and 10–90% drawn as a band).
+**Must not:** use tokens after t; split by position; change n, the backoff count of 3, the 0.80 / 0.20 cutoffs or the
+latent sets; drop latents (use NaN with the reason).
+**Done when:** `scores.csv` has 150 rows, the token check passed, and the figure exists.
+**Report:** the mean `auroc_n1/n2/n3` per layer and per T3 label; the concept candidates with their T3 and
+Neuronpedia labels; the 5 most lexical L19 latents; one line on whether the T3 "concept" latents score lower than
+the "vocabulary" ones.
+
+### Attempts
