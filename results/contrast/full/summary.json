@@ -1,0 +1,44 @@
+{
+  "tag": "full",
+  "n_docs": {
+    "us_caselaw": 500,
+    "us_statutes": 500,
+    "us_regulation": 500,
+    "contracts": 500,
+    "eu_law": 500,
+    "echr": 500,
+    "lay_legal": 500,
+    "web": 500,
+    "wikipedia": 500,
+    "biomed": 500,
+    "science": 500,
+    "qa_forum": 500,
+    "patents": 500
+  },
+  "layers": {
+    "6": {
+      "n_scored": 13766,
+      "n_auroc_gt_0.9": 15,
+      "n_auroc_gt_0.8": 53,
+      "null_max_auroc": 0.5259584761904731,
+      "null_p999_auroc": 0.5189458176190489,
+      "null_mean_auroc": 0.5001868177116813
+    },
+    "12": {
+      "n_scored": 15190,
+      "n_auroc_gt_0.9": 6,
+      "n_auroc_gt_0.8": 73,
+      "null_max_auroc": 0.5206397619047646,
+      "null_p999_auroc": 0.5155481119523776,
+      "null_mean_auroc": 0.49934226447223795
+    },
+    "19": {
+      "n_scored": 15395,
+      "n_auroc_gt_0.9": 19,
+      "n_auroc_gt_0.8": 91,
+      "null_max_auroc": 0.5233392380952413,
+      "null_p999_auroc": 0.5165648590476217,
+      "null_mean_auroc": 0.5001192933079663
+    }
+  }
+}

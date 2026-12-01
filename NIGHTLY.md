@@ -56,7 +56,7 @@ and `results/extract_sae_codes/full/skipped.json` covers all 13 categories.
 - 2026-12-01 s2: done — job finished cleanly (~65 min on MPS); 39 npz present and verified, all 13 categories kept 500; mean L0 70.6/86.3/77.5 (L6/12/19).
 
 ## T2: Document-level contrast (legal vs non-legal)
-status: todo
+status: done
 independent: no
 max_runtime: 1h
 
@@ -74,6 +74,7 @@ filter, or the top-50 setting.
 - The top 10 L19 latents with AUROC, best category and Neuronpedia label.
 
 ### Attempts
+- 2026-12-01 s3: done — ran `contrast.py --tag full` unchanged (CPU, 5.5 min); all outputs for L6/12/19; AUROC>0.9: 15/6/19, null max ≈0.52; early-pos drop confounded by fewer positions (median 35/128).
 
 ## T3: Exploratory read of the top legal-specific latents
 status: todo
