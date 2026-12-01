@@ -102,7 +102,7 @@ Save `results/explore_top_latents/labels.csv` (layer, latent, auroc, label, just
 - 2026-12-01 s4: done — wrote explore_top_latents.py (20 contexts/latent, round-robin over categories), hand-labelled all 100; concept 38 / procedure 19 / surface 24 / vocabulary 12 / other 7; labels.csv has 100 rows.
 
 ## T4: Depth test: is an L19 legal latent already legal-specific at L6?
-status: todo
+status: done
 independent: no
 max_runtime: 1h
 
@@ -122,3 +122,4 @@ and a scatter `figures/depth_test/l19_vs_l6_partner_auroc.png` (x = L19 AUROC, y
 **Report:** number of concept candidates; the scatter path; a list of the candidates with their T3 label and Neuronpedia label.
 
 ### Attempts
+- 2026-12-01 s5: done — wrote depth_test.py (Jaccard top-1 L6 partner over 832k aligned positions, CPU 23 s); 2/50 concept candidates (L19/7936, 1985, both T3 surface/format); weak overlaps (median Jaccard 0.19) suggest partners are shared legal register, not lexical twins.
