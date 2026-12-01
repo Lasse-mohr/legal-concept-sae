@@ -187,7 +187,7 @@ the "vocabulary" ones.
 - 2026-12-02 s1: done — wrote token_baseline.py (CPU, 159 s; token check 0 mismatches, 150 rows, 0 NaN); mean auroc_n3 L6/12/19 = 0.88/0.81/0.82; candidates 3/23/22; T3 concepts 0.78 vs vocabulary 0.84 at both L12 and L19.
 
 ## T6: Co-embed the L19 concept–document graph: CA vs node2vec vs ProNE
-status: todo
+status: done
 independent: yes
 max_runtime: 2h
 
@@ -226,6 +226,7 @@ fails, report the error and score the others. Do not swap in a different method.
 winner's map shows (legal vs non-legal separation, subcategory islands, where high-AUROC latents sit).
 
 ### Attempts
+- 2026-12-02 s2: done — wrote embed_bipartite.py (21,895 nodes, 20.4M edges, 2.04M held out; MPS, 4.7 min); 2D AUROC CA 0.631 (winner) / ProNE 0.608 / node2vec 0.543; 32-d ProNE best (0.819); PaCMAP separates docs from latents for node2vec/ProNE.
 
 ## T7: Interactive d3 viewer of the concept–document map
 status: todo
