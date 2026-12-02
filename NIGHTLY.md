@@ -256,3 +256,103 @@ check if node isn't installed, and say so).
 
 ### Attempts
 - 2026-12-02 s3: done — wrote build_network_viewer.py → figures/build_network_viewer/index.html (11.4 MB, CA layout, 21,895 nodes, top-20 neighbours each); all done-when checks pass (node v26.7.0); driven in a node DOM-stub smoke test (headless Chromium is blocked by the sandbox), so it has not been looked at in a real browser.
+
+## T8: LDM for the doc–latent graph: package, exact reference fit, random-node-sampling baseline
+status: todo
+independent: yes
+max_runtime: 4h
+
+**Question:** Can a 2D latent distance model (LDM) be fitted directly to the L19 doc–latent count graph? What are
+the exact-likelihood reference score and the cost of reaching it, and how does plain random-node sampling compare?
+**Inputs:** T1 codes `results/extract_sae_codes/full/codes/L19_*.npz` + `docs.parquet`; T2 `results/contrast/full/latents_L19.parquet`.
+Node set exactly as in T6: 6,500 docs × 15,395 scored latents (build it as `embed_bipartite.build_graph` does).
+**Do:**
+1. **Package** `src/ldm/` (`model.py`, `data.py`, `split.py`, `samplers.py`, `train.py`) + CLI `scripts/fit_ldm.py`.
+   - Model: Poisson on counts, k_ij ~ Poisson(λ_ij), log λ_ij = γ_i + δ_j − ‖z_i − w_j‖₂ (Euclidean, not squared), dim = 2.
+   - `bipartite=True` (default): rows and columns have separate embeddings and effects. `bipartite=False`: one
+     node set, λ_ij = exp(γ_i + γ_j − ‖z_i − z_j‖) over i < j, no self-loops.
+   - `node_effects=True` (default): per-node γ (and δ). With `False`: a single global bias β.
+   - Exact log-likelihood Σ [k log λ − λ − log k!] over all unmasked dyads, chunked on MPS.
+2. **Data:** counts k = f · n_pos from `contrast.freq_matrix` (assert integer). Assert n_pos == 128 for every doc;
+   if it isn't, stop and report the distribution.
+3. **Split (fixed for T8 and T9):** all 100,067,500 dyads, both links and non-links, are split 80/10/10 into
+   train/val/test, seed 0. Val and test dyads are **masked out** of every training objective, never counted as zeros.
+   Make the split reproducible and cheap to apply on GPU (e.g. a seeded hash of the dyad index) and save its
+   definition in `results/fit_ldm/split.json`. Assert that every node keeps ≥ 1 train link.
+4. **Evaluation (fixed for T8 and T9), in `src/ldm/eval.py`:** mean Poisson log-lik per val dyad (primary) and AUROC
+   of λ for k > 0 vs k = 0 on val (secondary). **Test** uses the same code, but is scored only for the final reference
+   and (in T9) the final winner.
+5. **Synthetic check** `scripts/test_ldm_synthetic.py`. For each of the 4 combinations {bipartite, unipartite} ×
+   {node_effects on, off}, simulate from the model (600×900 bipartite, 1,000 unipartite), fit, and assert:
+   Procrustes-aligned pairwise-distance Pearson ≥ 0.95 with the true positions, and held-out LL within 1% of the LL
+   under the true parameters.
+6. **Exact reference:** full-batch (all train dyads per step, chunked), Adam, init N(0, 1) scaled.
+   Pick lr from {0.01, 0.03, 0.1} by val LL on seed 0, then run 3 seeds. Convergence: relative change in
+   train LL < 1e-6 over 100 consecutive steps. Log (train-time, val LL, val AUROC) every ~10 s of training time.
+   Training time is wall clock with `torch.mps.synchronize()` and **excludes** evaluation.
+   Reference target = the mean final val LL over 3 seeds (and the same for AUROC). Band = within 0.5% of the target
+   LL **and** AUROC ≥ target − 0.002. Time-to-band = the first logged time at which the mean-over-seeds curve enters
+   the band and stays in it.
+7. **Random-node-sampling baseline:** at each step, sample a uniform random subset of docs and latents and compute
+   the likelihood on the induced block (all unmasked dyads in it), rescaled to be unbiased for the full train LL.
+   Choose the block size from peak `torch.mps.driver_allocated_memory()` at a cap of 48 GB. Report the
+   chosen size. Fit 3 seeds and report time-to-band (or "never" if it doesn't reach the band within 3× the
+   reference's time).
+8. **Scaling:** on doc subsamples stratified by category (10/25/50/100%, seed 0, latents with ≥ 1 link kept),
+   measure the throughput (train dyads/s) and the seconds per epoch-equivalent for exact vs random-node sampling.
+Run all GPU work through `gpu-run`. Outputs: `results/fit_ldm/{split.json, reference.csv, curves/*.parquet,
+baseline.csv, scaling.csv, coords_reference.parquet (node_type, id, x, y)}`, `figures/fit_ldm/{curves.png, scaling.png}`.
+**Must not:** change the likelihood, dim = 2, the distance form, the defaults (bipartite, node_effects on), the node
+set or the split. Must not count val/test dyads as zeros, select anything on test, or use T6's coordinates or
+embeddings. Must not drop nodes.
+**Done when:** the synthetic check passes for all 4 combinations; `reference.csv` has 3 seeds with converged = True
+and val + test LL/AUROC; `baseline.csv` has 3 seeds with time-to-band; `scaling.csv` has 4 sizes × 2 methods; both
+figures exist.
+**Report:** synthetic check results (4 rows); the reference target (val LL, AUROC, seed spread), its time-to-band,
+and its test scores; baseline time-to-band and speedup ×; the scaling figure path; the chosen block size and
+peak memory.
+
+### Attempts
+
+## T9: Fast LDM fitting: best held-out score in the least training time
+status: todo
+independent: no
+max_runtime: 2h
+
+**Question:** Which fitting procedure reaches T8's reference band fastest, and does any procedure find a better
+2D optimum than the reference?
+**Inputs:** everything in `results/fit_ldm/` and `src/ldm/` from T8.
+**Do:**
+1. Search over fitting procedures. Each run is one config × seed. Free to change: node and subgraph samplers (e.g.
+   degree- or stratified sampling, edge-centred blocks, case-control sampling of zero dyads with reweighting),
+   block sizes, coarse-to-fine or multiscale fits, block or hierarchical approximations of the zero-dyad term, the
+   optimiser and lr schedule, float precision, and the **initial layout** (random, CA/spectral, ProNE+PCA, a fit on a
+   coarsened graph, …). Every init is computed **from train dyads only**, and its compute time **counts** toward
+   time-to-band.
+2. Every run is scored with T8's exact `eval.py` on val, logged at the same cadence, with eval time excluded. You
+   may screen with 1 seed. **Acceptance needs 3 seeds**: mean final val LL within 0.5% of the target and mean val
+   AUROC ≥ target − 0.002. Speedup = T8 reference time-to-band / variant time-to-band.
+3. Rising bar: if an accepted variant beats the target val LL by > 0.5% (mean over 3 seeds), it becomes
+   the new target for every later comparison. Earlier speedups are re-stated against it.
+4. Keep the code clean: new samplers and procedures go into `src/ldm/` as options, not one-off scripts. Log every
+   run to `results/ldm_speed/runs.csv` (run_id, config json, seed, time_to_band, final val LL, AUROC, accepted,
+   notes), with curves in `results/ldm_speed/curves/`.
+5. This task spans up to 3 sessions. Each session appends one Attempt line, and status stays `running` between
+   sessions. Stop early if the last 8 configs tried did not improve the best accepted speedup by ≥ 10%.
+6. **Finalise** (last session): make the winner the default of `fit_ldm.py`. Score it once on **test** (3 seeds).
+   Then refit it on all dyads (train + val + test, seed 0) and save `results/ldm_speed/coords_ldm.parquet`
+   (node_type, id, x, y).
+Figures: `figures/ldm_speed/pareto.png` (val LL vs training time, one curve per variant (mean of seeds), with
+the band shaded) and `figures/ldm_speed/map_ldm_vs_ca.png` (2 panels: final LDM map vs T6 CA map, with T6's
+colour/shape scheme).
+**Must not:** change the model (Poisson, 2D, Euclidean, γ/δ on), the data, the split, the eval code, or the
+tolerance. Must not count val/test dyads as zeros during training, look at test before finalisation, or use T6's
+coordinates/embeddings as an init. Must not exclude init time or count eval time. Must not drop nodes. Must not
+call a variant faster from 1 seed.
+**Done when:** `runs.csv` has every run; at least one variant has been evaluated on 3 seeds against the band
+(accepted or not); the winner is scored on test; `coords_ldm.parquet` covers all 21,895 nodes; both figures exist.
+**Report:** the Pareto figure path. A table of the reference, the random-node baseline and the top 5 accepted
+variants: time-to-band, speedup ×, val LL, val AUROC, and test LL/AUROC for the winner. One line per idea that
+**failed** and why. Whether the bar rose. Then the map figure path, with one line on how the LDM map differs from CA.
+
+### Attempts
