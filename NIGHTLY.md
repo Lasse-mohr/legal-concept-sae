@@ -258,7 +258,7 @@ check if node isn't installed, and say so).
 - 2026-12-02 s3: done — wrote build_network_viewer.py → figures/build_network_viewer/index.html (11.4 MB, CA layout, 21,895 nodes, top-20 neighbours each); all done-when checks pass (node v26.7.0); driven in a node DOM-stub smoke test (headless Chromium is blocked by the sandbox), so it has not been looked at in a real browser.
 
 ## T8: LDM for the doc–latent graph: package, exact reference fit, random-node-sampling baseline
-status: todo
+status: running
 independent: yes
 max_runtime: 4h
 
@@ -313,6 +313,7 @@ and its test scores; baseline time-to-band and speedup ×; the scaling figure pa
 peak memory.
 
 ### Attempts
+- 2026-12-03 s1: running — built `src/ldm/` + `scripts/fit_ldm.py`. Synthetic check passed for all 4 variants. Split done; memprobe shows the full graph fits (≈5 GB), so the 48 GB rule gives block = whole graph. The exact reference stage (lr sweep + 3 seeds, 2,100 s cap per run) was launched detached as PID 57653. Baseline, scaling and figures are still to do.
 
 ## T9: Fast LDM fitting: best held-out score in the least training time
 status: todo

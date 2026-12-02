@@ -1,0 +1,4 @@
+{"task": "T8", "pid": 57653, "started": "2026-12-03T00:10:21+01:00", "max_runtime": "4h",
+ "log": "nightly/logs/T8-reference.log",
+ "cmd": "gpu-run --detach nightly/logs/T8-reference.log python scripts/fit_ldm.py --stage reference --max-time 2100",
+ "collect": "Check results/fit_ldm/reference.csv + reference_summary.json (3 seeds converged? time_to_band). If ok, run `gpu-run --log nightly/logs/T8-rest.log python scripts/fit_ldm.py --stage baseline scaling figures` (baseline budget = 3x ref time-to-band; detach if > ~20 min), then write the T8 report. If a run hit the 2100 s cap unconverged, report it; finished runs are skipped on rerun."}
