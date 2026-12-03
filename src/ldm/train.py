@@ -109,7 +109,8 @@ def fit(model, graph, sampler, lr, max_time, eval_every=10.0, conv_tol=1e-6, con
     """Adam on the sampler's blocks. Stops at convergence (exact LL only), max_time seconds of training, or max_steps.
 
     Training time is wall clock between torch.mps.synchronize() calls and excludes evaluation. `t_start` (e.g. the
-    init time) is added to the clock and counts toward max_time. grad: "autograd" or "analytic" (same gradient).
+    init time) is added to the clock and counts toward max_time. eval_every=None: no val eval (e.g. a fit on all
+    dyads); the curve then has the start and end rows with val_* = NaN. grad: "autograd" or "analytic" (same gradient).
     decay: see `lr_factor`. Returns (curve DataFrame, info dict).
     """
     device = graph.K.device
@@ -121,14 +122,14 @@ def fit(model, graph, sampler, lr, max_time, eval_every=10.0, conv_tol=1e-6, con
     rows, t_train, step, calm, converged, prev = [], float(t_start), 0, 0, False, None
 
     def record(train_ll):
-        ev = evaluate(model, graph, "val")
+        ev = evaluate(model, graph, "val") if eval_every else {"ll": np.nan, "auroc": np.nan}
         rows.append({"step": step, "train_time": t_train, "train_ll": train_ll, "val_ll": ev["ll"],
                      "val_auroc": ev["auroc"]})
         log(f"  step {step:6d}  t={t_train:8.1f}s  train_ll/dyad={train_ll:.6f}  val_ll={ev['ll']:.6f}  "
             f"val_auroc={ev['auroc']:.5f}")
 
     record(np.nan)
-    next_eval = t_train + eval_every
+    next_eval = t_train + (eval_every or np.inf)
     while True:
         sync(device)
         t0 = time.perf_counter()
@@ -150,7 +151,7 @@ def fit(model, graph, sampler, lr, max_time, eval_every=10.0, conv_tol=1e-6, con
         done = converged or t_train >= max_time or (max_steps is not None and step >= max_steps)
         if t_train >= next_eval or done:
             record(ll)
-            next_eval = t_train + eval_every
+            next_eval = t_train + (eval_every or np.inf)
         if done:
             break
     return pd.DataFrame(rows), {"steps": step, "train_time": t_train, "converged": converged,

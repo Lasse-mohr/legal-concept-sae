@@ -1,6 +1,10 @@
-"""T8: fit a 2D Poisson LDM to the L19 doc × latent count graph.
+"""Fit a 2D Poisson LDM to the L19 doc × latent count graph (T8; default procedure from T9).
 
-Stages (each resumable; finished runs are skipped):
+Default stage:
+  fit        one fit with a named procedure from `src/ldm/procedures.py` (default: the T9 winner) for a fixed
+             training budget -> fit/<name>.{parquet,pt}, fit/coords_<name>.parquet. `--all-dyads` trains on
+             train + val + test (no held-out eval).
+T8 stages (run by name; each resumable; finished runs are skipped):
   split      fixed 80/10/10 dyad split -> split.json
   reference  exact full-batch Adam: lr sweep on seed 0, then 3 seeds at the chosen lr -> reference.csv
   memprobe   peak driver memory of one unchunked random-node step per block fraction -> memprobe.csv
@@ -27,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.ldm import samplers
 from src.ldm.data import load_counts, stratified_docs, to_graph
 from src.ldm.eval import evaluate
+from src.ldm.data import Graph
 from src.ldm.model import LDM
+from src.ldm.procedures import CONFIGS, DEFAULT, DEFAULT_BUDGET, fit_procedure
 from src.ldm.split import TRAIN, definition, split_labels
 from src.ldm.train import fit, step_loss, sync, train_constants
 from src.paths import figures_dir, results_dir
@@ -44,7 +50,12 @@ MEM_CAP = 48 * 2**30
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--stage", nargs="+", default=["split", "reference", "memprobe", "baseline", "scaling", "figures"])
+    p.add_argument("--stage", nargs="+", default=["fit"],
+                   help="fit, or T8's: split reference memprobe baseline scaling figures")
+    p.add_argument("--procedure", default=DEFAULT, choices=list(CONFIGS), help="for stage fit")
+    p.add_argument("--budget", type=float, default=DEFAULT_BUDGET, help="stage fit: training s, init included")
+    p.add_argument("--seed", type=int, default=0, help="stage fit")
+    p.add_argument("--all-dyads", action="store_true", help="stage fit: train on all dyads, no val eval")
     p.add_argument("--tag", default="full")
     p.add_argument("--max-time", type=float, default=1800.0, help="cap on training seconds per reference run")
     p.add_argument("--eval-every", type=float, default=10.0)
@@ -97,7 +108,42 @@ def read_target():
     return json.loads((OUT / "reference_summary.json").read_text())
 
 
+def coords_frame(model, docs, lat):
+    """(node_type, id, x, y) with T6's node ids (doc id string, latent number as string) and node order."""
+    z, w = model.positions()
+    return pd.concat([pd.DataFrame({"node_type": "doc", "id": docs.id.values, "x": z[:, 0], "y": z[:, 1]}),
+                      pd.DataFrame({"node_type": "latent", "id": lat.latent.astype(str).values,
+                                    "x": w[:, 0], "y": w[:, 1]})], ignore_index=True)
+
+
+def fit_named(graph, docs, lat, procedure, seed, budget, all_dyads, eval_every=10.0, consts=None):
+    """Fit `procedure` (see src/ldm/procedures.py). all_dyads: every dyad counts as train (no val eval).
+    Returns (model, curve, info, coords)."""
+    if all_dyads:
+        graph = Graph(graph.K, torch.zeros_like(graph.S), graph.bipartite)
+        consts, eval_every = None, None
+    consts = consts or train_constants(graph)
+    model = new_model(graph.shape, seed, graph.K.device)
+    log(f"fit {procedure} seed={seed} budget={budget:.0f}s all_dyads={all_dyads}: {CONFIGS[procedure]}")
+    curve, info = fit_procedure(model, graph, CONFIGS[procedure], seed, budget, eval_every, consts=consts, log=log)
+    info.update({"procedure": procedure, "config": CONFIGS[procedure], "seed": seed, "budget": budget,
+                 "all_dyads": all_dyads, "n_train_dyads": consts[0]})
+    return model, curve, info, coords_frame(model, docs, lat)
+
+
 # ---------------------------------------------------------------- stages
+def stage_fit(a, graph, consts, docs, lat):
+    out = results_dir("fit_ldm", "fit")
+    name = f"{a.procedure}{'_all' if a.all_dyads else ''}_s{a.seed}"
+    model, curve, info, coords = fit_named(graph, docs, lat, a.procedure, a.seed, a.budget, a.all_dyads,
+                                           a.eval_every, consts)
+    curve.to_parquet(out / f"{name}.parquet")
+    torch.save(model.state_dict(), out / f"{name}.pt")
+    (out / f"{name}.json").write_text(json.dumps(info, default=str, indent=2))
+    coords.to_parquet(out / f"coords_{name}.parquet", index=False)
+    log(f"fit {name}: {info}")
+
+
 def stage_split(a, K, S):
     links = K > 0
     d = definition(0)
@@ -342,7 +388,9 @@ def main():
     for st in a.stage:
         t0 = time.perf_counter()
         log(f"=== stage {st}")
-        if st == "split":
+        if st == "fit":
+            stage_fit(a, graph, consts, docs, lat)
+        elif st == "split":
             stage_split(a, K, S)
         elif st == "reference":
             stage_reference(a, graph, consts, docs, lat)
