@@ -258,7 +258,7 @@ check if node isn't installed, and say so).
 - 2026-12-02 s3: done — wrote build_network_viewer.py → figures/build_network_viewer/index.html (11.4 MB, CA layout, 21,895 nodes, top-20 neighbours each); all done-when checks pass (node v26.7.0); driven in a node DOM-stub smoke test (headless Chromium is blocked by the sandbox), so it has not been looked at in a real browser.
 
 ## T8: LDM for the doc–latent graph: package, exact reference fit, random-node-sampling baseline
-status: running
+status: done
 independent: yes
 max_runtime: 4h
 
@@ -315,6 +315,7 @@ peak memory.
 ### Attempts
 - 2026-12-03 s1: running — built `src/ldm/` + `scripts/fit_ldm.py`. Synthetic check passed for all 4 variants. Split done; memprobe shows the full graph fits (≈5 GB), so the 48 GB rule gives block = whole graph. The exact reference stage (lr sweep + 3 seeds, 2,100 s cap per run) was launched detached as PID 57653. Baseline, scaling and figures are still to do.
 - 2026-12-03 s2: running — collected the reference: all 3 seeds converged at lr 0.01; target val LL −0.9052, AUROC 0.8316; mean-curve time-to-band 271 s; test −0.9057 / 0.8314. The seed spread (0.87 %) is wider than the 0.5 % band. Scaling is done. Baseline (block frac 1.0 = exact unchunked, budget 814 s × 3 seeds) and figures are running detached as PID 63112.
+- 2026-12-03 s3: done — collected the baseline (block frac 1.0 = exact unchunked, 5.0 GB peak): time-to-band 241 s on the mean curve against 271 s for the reference, 1.12× (from skipping chunking only). All Done-when checks pass. New: the reference stopped on plateaus; the baseline matches it step for step and then gains another 0.0013–0.0029 val LL by 814 s.
 
 ## T9: Fast LDM fitting: best held-out score in the least training time
 status: todo
