@@ -1,0 +1,101 @@
+layer,rank,latent,auroc,best_category,neuronpedia,n_contexts,n_ctx_categories
+12,1,3659,0.924096238095237,us_regulation,terms related to legal consequences and assessments in judicial contexts,20,13
+12,2,3021,0.9160191428571417,eu_law,references to legal rights and procedures,20,13
+12,3,7452,0.9113779999999989,contracts,terms related to judicial and legal proceedings,20,13
+12,4,16014,0.9089764761904748,us_regulation, phrases indicating liability or accountability,20,13
+12,5,12654,0.9026129047619041,contracts,legal terms and phrases related to citizenship and nationality laws,20,13
+12,6,1857,0.901652952380951,contracts,legal terminology related to contracts and warranties,20,13
+12,7,6674,0.8963002380952367,us_statutes,references to legal acts and legislation,20,13
+12,8,14885,0.8955765714285702,eu_law,legal terminology related to criminal offenses and legal proceedings,20,13
+12,9,9015,0.8950892857142851,us_statutes,references to legal sections and provisions within documents,20,13
+12,10,9917,0.895001761904761,us_caselaw,phrases related to legal ownership and liability,20,13
+12,11,11955,0.8926749523809517,us_statutes,specific methods or processes described in a technical context,20,13
+12,12,3113,0.8858257142857131,us_regulation,phrases related to permission and consent in various contexts,20,13
+12,13,10047,0.8856463809523794,us_regulation,phrases related to medical malpractice and legal requirements in healthcare,20,13
+12,14,9011,0.8843070476190471,us_caselaw,legal terms related to judgment and evidence in a courtroom context,20,13
+12,15,4320,0.8797619999999994,eu_law, references to legal and procedural documentation,20,13
+12,16,9166,0.8780594285714275,eu_law,terms related to health conditions and medical terminology,20,13
+12,17,5344,0.8767047619047613,contracts, legal terminology and references to statutes or provisions,20,13
+12,18,15411,0.8761212380952378,echr, legal terminology and phrases related to court procedures and motions,20,13
+12,19,13326,0.8747643809523797,us_caselaw,legal terms related to jury verdicts and court decisions,20,13
+12,20,5693,0.8730185238095227,contracts,references to policies and terms of service agreements,20,13
+12,21,13196,0.8718185238095236,contracts,phrases related to legal processes and definitions,20,13
+12,22,1660,0.8711561904761893,lay_legal,phrases related to legal jurisdiction and court proceedings,20,13
+12,23,921,0.8673520000000003,us_statutes, legal terms and references related to judicial processes,20,13
+12,24,6918,0.8656324285714299,us_statutes, legal terminology and procedural language related to court cases and regulatory processes,20,13
+12,25,9958,0.8626126190476188,us_statutes," structured references, likely related to legislative or legal content",20,13
+12,26,6928,0.8608568571428564,contracts, clauses and terms related to the rights and responsibilities of users in regards to personal information and withdrawals,20,13
+12,27,9547,0.8581718095238086,eu_law,references to documentation or licensing information related to software,20,13
+12,28,10197,0.8580329999999995,us_caselaw,legal terminology and references related to court proceedings,20,13
+12,29,6079,0.8550666666666658,contracts,information regarding privacy policies and user data protection,20,13
+12,30,12600,0.8550034285714277,us_regulation,legal terminology related to discrimination and equal opportunity in the context of governmental or organizational policies,20,13
+12,31,6062,0.8528774285714278,lay_legal, phrases related to authority and compliance,20,13
+12,32,1392,0.852768857142856,us_statutes,references to legal standards and definitions related to accountability and responsibility,20,13
+12,33,2782,0.8519495238095234,echr,legal terminology related to court proceedings and motions,20,13
+12,34,9779,0.8497712380952375,echr,terms related to government approval processes and legislative actions,20,13
+12,35,14507,0.8497429999999996,contracts, phrases related to legal compliance and regulations,20,13
+12,36,14814,0.8483074761904754,us_regulation,terms related to governmental and legal exemptions and regulatory processes,20,13
+12,37,2211,0.8440359047619045,contracts,legal terms and phrases related to warranties and limitations,20,13
+12,38,11167,0.8440082380952377,eu_law, legislative actions and bills regarding policy changes and amendments,20,13
+12,39,13967,0.8439995714285706,eu_law,legal terminology and concepts related to judicial processes and meetings,20,13
+12,40,1930,0.8438664761904762,us_caselaw,legal terminology and references to court cases and decisions,20,13
+12,41,14956,0.8430068095238089,echr,legal terms and references to court proceedings,20,13
+12,42,3155,0.8427197142857138,us_caselaw,legal terminology and references related to court cases and rulings,20,13
+12,43,11302,0.8411983809523805,us_caselaw,legal terms and references related to court proceedings and sentencing,20,13
+12,44,8436,0.8395172380952372,echr,terms related to complaints and grievances,20,13
+12,45,9233,0.8390519523809521,echr,phrases related to applications and legal processes,20,13
+12,46,2638,0.8386067142857139,us_caselaw,phrases related to legal conditions and considerations,20,13
+12,47,7200,0.8383265714285708,us_regulation,terms related to financial obligations and their legal classifications,20,13
+12,48,5997,0.8363242380952376,contracts,terms related to legal restrictions and sanctions,20,13
+12,49,4334,0.8360787142857145,contracts,legal terms and phrases related to contracts and warranties,20,13
+12,50,1866,0.8300055714285711,us_statutes,dates and references to the implementation of legal regulations or acts,20,13
+19,1,5824,0.9523209523809516,contracts,legal terms and obligations regarding financial agreements,20,13
+19,2,5420,0.9475599047619045,us_statutes,statutory provisions and legal references related to elections and judicial conduct,20,13
+19,3,909,0.9459768095238087,us_regulation,legal terminology related to notice and claims,20,13
+19,4,2924,0.9369511904761898,us_regulation,legal terminology and concepts related to judicial proceedings,20,13
+19,5,9346,0.9320801904761898,us_caselaw,legal terminology and concepts related to negligence and medical malpractice,20,13
+19,6,2087,0.928986904761904,contracts,legal terminology related to jurisdiction and authority,20,13
+19,7,8518,0.928574666666666,contracts,references to legal claims and obligations related to discrimination and contractual issues,20,13
+19,8,11916,0.9252183333333328,us_regulation,"legal terminology and concepts related to rights, waivers, and appeals",20,13
+19,9,7936,0.9231188095238094,contracts,legal terminology and jargon related to court proceedings and judgments,20,13
+19,10,13650,0.9211428095238083,us_statutes,terms related to legal interpretations and compliance within federal regulations,20,13
+19,11,2366,0.9198581428571427,us_regulation,compliance and regulatory terms related to aviation and pilot qualifications,20,13
+19,12,16173,0.9193206666666652,contracts,legal terminology related to the validation of signatures and their sufficiency in electoral contexts,20,13
+19,13,15545,0.917453761904761,us_statutes,"references to legal provisions, statutes, and constitutional elements",20,13
+19,14,13790,0.9166294285714276,us_statutes,legal terminology and references to statutory provisions,20,13
+19,15,1847,0.9069306190476176,contracts,legal terms and conditions in an agreement or legal document,20,13
+19,16,5718,0.9067572857142852,contracts,legal terms related to liability and compensation,20,13
+19,17,6310,0.9062963333333329,us_statutes,legal references and statutory provisions related to medical malpractice,20,13
+19,18,6931,0.9015085714285708,us_statutes,mentions of legal terms and conditions regarding alien removal and tax liability,20,13
+19,19,238,0.9014518571428562,us_caselaw,legal terms and concepts related to court proceedings and inmate experiences,20,13
+19,20,3495,0.8999478571428561,contracts,legal terminology and concepts related to regulations and compliance,20,13
+19,21,16306,0.8961034761904751,contracts, phrases related to judicial discretion and decision-making in legal contexts,20,13
+19,22,12103,0.8929783809523799,eu_law,legal terms and phrases related to judgments and orders,20,13
+19,23,10800,0.8894693809523802,contracts,references to permissions and restrictions relating to the use of software or materials,20,13
+19,24,6824,0.887447142857142,contracts, references to social interactions and communication,20,13
+19,25,12506,0.885051999999999,contracts,phrases related to legal documents and evidence submission,20,13
+19,26,12012,0.8809966666666651,lay_legal, phrases related to legal compliance and the rule of law,20,13
+19,27,2375,0.8760454761904747,contracts,references to ethical approval and compliance in research contexts,20,13
+19,28,14823,0.8757139999999991,us_regulation,terms related to legal violations and compliance issues,20,13
+19,29,14700,0.87535519047619,us_regulation,legal terminology and references related to court procedures and motions,20,13
+19,30,216,0.8726280952380957,us_statutes,legal terminology and references related to amendments and judicial decisions,20,13
+19,31,2672,0.8706020952380941,eu_law,"references to official documents, privileges, and legal regulations",20,13
+19,32,8857,0.8701794761904753,us_statutes,references to legislative actions and government-related policies,20,13
+19,33,350,0.8640583333333335,us_regulation,legal terminology and references related to environmental regulations and policies,20,13
+19,34,9024,0.8631653333333331,us_statutes,legal references and sections within statutory texts,20,13
+19,35,15426,0.8589299999999997,eu_law,legal statutes and regulations regarding health and criminal procedures,20,13
+19,36,9259,0.8580765238095234,us_statutes,legal terms and references related to statutes and regulations,20,13
+19,37,14853,0.8576413333333326,us_statutes,"phrases and terms related to changes or updates that take effect, particularly in legal or regulatory contexts",20,13
+19,38,15279,0.8563441904761893,contracts,"terms related to legal processes and documentation, particularly those involving approvals, policies, and permits",20,13
+19,39,7029,0.8533534285714297,echr,specific temporal references and events in a sequential context,20,13
+19,40,11255,0.8529546190476189,contracts,phrases related to court orders and legal processes,20,13
+19,41,7901,0.8514514761904759,us_statutes,references to legal statutes and regulations,20,13
+19,42,1686,0.850443952380951,us_statutes,corrections or modifications pertaining to academic articles or documentation,20,13
+19,43,8451,0.8500364761904764,us_regulation,specific numeric sequences or references in the text,20,13
+19,44,9365,0.8476655238095229,us_statutes, legal terms related to court procedures and statutes,20,12
+19,45,13379,0.8436490952380938,us_regulation,references to laws and mandates related to healthcare and insurance coverage,20,13
+19,46,9368,0.8433564761904764,echr,legal terms and references related to contractual agreements and arbitration,20,13
+19,47,7956,0.8424054285714279,lay_legal,legal terms and phrases related to violations of rights and discrimination within legal contexts,20,13
+19,48,14391,0.8412797142857138,contracts,phrases related to rights and ownership,20,13
+19,49,2355,0.8407300476190471,lay_legal,"phrases related to legal processes and regulations, particularly those that involve individuals' rights or actions regarding appeals and grievances",20,13
+19,50,1985,0.8403531904761896,contracts,financial and regulatory context related to company announcements and projections,20,13

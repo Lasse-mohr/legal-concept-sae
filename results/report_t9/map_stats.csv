@@ -1,0 +1,3 @@
+method,doc_knn_group_agree,doc_knn_category_agree,latent_knn_doc_share,n_latents_auroc_gt_0_9,hi_auroc_latent_knn_legal_doc_share
+ldm,0.9794307692307692,0.8077692307692308,0.11896070152646963,19,0.9947368421052631
+ca,0.983476923076923,0.8879076923076923,0.15358233192594997,19,1.0

@@ -1,0 +1,29 @@
+{
+  "index": "row * n_cols + col (rows = docs, cols = scored latents, sorted by latent id)",
+  "hash": "splitmix64(index + seed * 0x9E3779B97F4A7C15), uint64 arithmetic",
+  "label": "hash mod 10: 0-7 train, 8 val, 9 test",
+  "seed": 0,
+  "code": "src/ldm/split.py",
+  "shape": [
+    6500,
+    15395
+  ],
+  "n_dyads": 100067500,
+  "train": {
+    "dyads": 80044697,
+    "links": 16296350,
+    "frac": 0.7999070327528918
+  },
+  "val": {
+    "dyads": 10011138,
+    "links": 2036536,
+    "frac": 0.10004385040097934
+  },
+  "test": {
+    "dyads": 10011665,
+    "links": 2037785,
+    "frac": 0.10004911684612887
+  },
+  "min_train_links_per_doc": 637,
+  "min_train_links_per_latent": 35
+}

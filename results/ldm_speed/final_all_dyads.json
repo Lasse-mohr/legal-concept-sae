@@ -1,0 +1,33 @@
+{
+  "steps": 6826,
+  "train_time": 400.0446753760334,
+  "converged": false,
+  "final_train_ll": -0.9014825742609577,
+  "init_time": 2.784205916977953,
+  "init_info": {
+    "train_ll_scale0.125": -0.2821464598537403,
+    "train_ll_scale0.25": -0.25516599274825524,
+    "train_ll_scale0.5": -0.2124262837614097,
+    "train_ll_scale0.75": -0.18532505817273107,
+    "train_ll_scale1": -0.17360085248054152,
+    "train_ll_scale1.5": -0.19042159780461798,
+    "train_ll_scale2": -0.24853618813156367,
+    "train_ll_scale4": -0.7052684755682525,
+    "scale": 1
+  },
+  "procedure": "spectral_lr.1decay",
+  "config": {
+    "sampler": "full",
+    "init": "spectral",
+    "lr": 0.1,
+    "decay": {
+      "half_steps": 1000,
+      "floor": 0.03
+    },
+    "grad": "analytic"
+  },
+  "seed": 0,
+  "budget": 400.0,
+  "all_dyads": true,
+  "n_train_dyads": 100067500
+}

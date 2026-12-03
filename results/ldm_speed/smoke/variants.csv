@@ -1,0 +1,3 @@
+variant,config,n_seeds,seeds,mean_val_ll,mean_val_auroc,time_to_band,speedup,accepted,ll_gain_vs_target_rel
+spectral,"{""decay"": null, ""grad"": ""analytic"", ""init"": ""spectral"", ""lr"": 0.01, ""sampler"": ""full""}",1,[0],-0.9080698929897024,0.8295458144583765,,,False,-0.003132467081117808
+spectral_rn0.25_decay,"{""decay"": {""floor"": 0.1, ""half_steps"": 4000}, ""frac"": 0.25, ""grad"": ""analytic"", ""init"": ""spectral"", ""lr"": 0.01, ""sampler"": ""random_node""}",1,[0],-0.91418836280723,0.8290778406320953,,,False,-0.00989145751808788

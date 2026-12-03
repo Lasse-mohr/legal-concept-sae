@@ -1,0 +1,67 @@
+{
+  "us_caselaw": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "us_statutes": {
+    "scanned": 501,
+    "too_short": 1,
+    "kept": 500
+  },
+  "us_regulation": {
+    "scanned": 509,
+    "too_short": 9,
+    "kept": 500
+  },
+  "contracts": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "eu_law": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "echr": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "lay_legal": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "web": {
+    "scanned": 508,
+    "too_short": 8,
+    "kept": 500
+  },
+  "wikipedia": {
+    "scanned": 500,
+    "too_short": 0,
+    "kept": 500
+  },
+  "biomed": {
+    "scanned": 554,
+    "too_short": 54,
+    "kept": 500
+  },
+  "science": {
+    "scanned": 503,
+    "too_short": 3,
+    "kept": 500
+  },
+  "qa_forum": {
+    "scanned": 501,
+    "too_short": 1,
+    "kept": 500
+  },
+  "patents": {
+    "scanned": 520,
+    "too_short": 20,
+    "kept": 500
+  }
+}
