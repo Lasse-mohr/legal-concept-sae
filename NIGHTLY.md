@@ -318,7 +318,7 @@ peak memory.
 - 2026-12-03 s3: done — collected the baseline (block frac 1.0 = exact unchunked, 5.0 GB peak): time-to-band 241 s on the mean curve against 271 s for the reference, 1.12× (from skipping chunking only). All Done-when checks pass. New: the reference stopped on plateaus; the baseline matches it step for step and then gains another 0.0013–0.0029 val LL by 814 s.
 
 ## T9: Fast LDM fitting: best held-out score in the least training time
-status: todo
+status: running
 independent: no
 max_runtime: 2h
 
@@ -359,3 +359,4 @@ variants: time-to-band, speedup ×, val LL, val AUROC, and test LL/AUROC for the
 **failed** and why. Whether the bar rose. Then the map figure path, with one line on how the LDM map differs from CA.
 
 ### Attempts
+- 2026-12-03 s4: running — added spectral/effects init, analytic gradient (1.42× per step, same gradient), lr decay and `scripts/ldm_speed.py`. Smoke: spectral init reaches the LL band in ≈ 20 s (1 seed). Screen of 8 configs (seed 0, 400 s each) + top-2 on seeds 1–2 launched detached as PID 67635.

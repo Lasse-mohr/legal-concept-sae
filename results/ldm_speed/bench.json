@@ -1,0 +1,30 @@
+{
+  "autograd_ll": -109931121.00976562,
+  "autograd_sec_per_step": 0.11621565834793728,
+  "autograd_driver_gb": 5.0084228515625,
+  "analytic_ll": -109931121.00976562,
+  "analytic_sec_per_step": 0.08157422919757665,
+  "analytic_driver_gb": 4.0084228515625,
+  "max_rel_grad_diff": 1.0433223707195793e-07,
+  "init_effects_sec": 0.24721216596662998,
+  "init_effects_info": {},
+  "init_effects_val": {
+    "ll": -1.1979926150895661,
+    "auroc": 0.760357319676602,
+    "n": 10011138
+  },
+  "init_spectral_sec": 2.717272542009596,
+  "init_spectral_info": {
+    "train_ll_scale1": -0.17319668019510698,
+    "train_ll_scale2": -0.24864415764470812,
+    "train_ll_scale4": -0.7071136648840628,
+    "train_ll_scale8": -2.0746127064196527,
+    "train_ll_scale16": NaN,
+    "scale": 1
+  },
+  "init_spectral_val": {
+    "ll": -0.9799863699742036,
+    "auroc": 0.8194114890429292,
+    "n": 10011138
+  }
+}

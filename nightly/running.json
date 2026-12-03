@@ -1,0 +1,3 @@
+{"task": "T9", "pid": 67635, "started": "2026-12-03T02:18:05+01:00", "max_runtime": "2h",
+ "log": "nightly/logs/T9-screen.log",
+ "collect": "Read results/ldm_speed/{runs.csv,variants.csv} (12 runs expected: 8 screen configs on seed 0, then the 2 fastest on seeds 1-2). Report the accepted variants and their speedups vs 271 s, and whether the bar rose (> 0.5% better LL). Then plan session 3: more configs only if early-stop rule allows; otherwise finalise (default in fit_ldm.py, test on 3 seeds, all-dyad refit, pareto + map figures). If killed, rerun the same command: finished runs are skipped."}
