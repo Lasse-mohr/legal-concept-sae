@@ -360,3 +360,4 @@ variants: time-to-band, speedup ×, val LL, val AUROC, and test LL/AUROC for the
 
 ### Attempts
 - 2026-12-03 s4: running — added spectral/effects init, analytic gradient (1.42× per step, same gradient), lr decay and `scripts/ldm_speed.py`. Smoke: spectral init reaches the LL band in ≈ 20 s (1 seed). Screen of 8 configs (seed 0, 400 s each) + top-2 on seeds 1–2 launched detached as PID 67635.
+- 2026-12-03 s5: running — collected the screen (12 runs, job exited normally). Accepted: spectral_lr.1decay at 11.3 s (23.9×) and spectral_lr.03decay at 11.5 s (23.5×). The bar did not rise. Spectral/effects inits plateau at a worse optimum (AUROC ≈ 0.830), while random init (1 seed) is still rising at 400 s (−0.9011 / 0.8341). Next session is the last: confirm full_analytic on seeds 1–2, then finalise.
