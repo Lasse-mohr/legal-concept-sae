@@ -1,4 +1,4 @@
-{"task": "T8", "pid": 57653, "started": "2026-12-03T00:10:21+01:00", "max_runtime": "4h",
- "log": "nightly/logs/T8-reference.log",
- "cmd": "gpu-run --detach nightly/logs/T8-reference.log python scripts/fit_ldm.py --stage reference --max-time 2100",
- "collect": "Check results/fit_ldm/reference.csv + reference_summary.json (3 seeds converged? time_to_band). If ok, run `gpu-run --log nightly/logs/T8-rest.log python scripts/fit_ldm.py --stage baseline scaling figures` (baseline budget = 3x ref time-to-band; detach if > ~20 min), then write the T8 report. If a run hit the 2100 s cap unconverged, report it; finished runs are skipped on rerun."}
+{"task": "T8", "pid": 63112, "started": "2026-12-03T01:24:56+01:00", "max_runtime": "4h",
+ "log": "nightly/logs/T8-baseline.log",
+ "cmd": "gpu-run --detach nightly/logs/T8-baseline.log python scripts/fit_ldm.py --stage baseline figures",
+ "collect": "Expected done ~02:15. Check results/fit_ldm/baseline.csv (3 seeds, time_to_band, speedup) and figures/fit_ldm/{curves,scaling}.png exist (scaling.csv is already done). Then write the full T8 report (synthetic 4 rows, reference target/spread/time-to-band/test, baseline ttb + speedup, block frac 1.0 / 5.0 GB peak, scaling caveat from s2) and set T8 done if all Done-when checks pass."}

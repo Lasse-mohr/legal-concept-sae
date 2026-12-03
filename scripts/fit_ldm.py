@@ -228,7 +228,7 @@ def stage_baseline(a, graph, consts):
     log(f"baseline:\n{df.to_string(index=False)}\nmean-curve time-to-band: {ttb}")
 
 
-def time_steps(model, graph, sampler, n_train, n_warm=3, n_steps=10):
+def time_steps(model, graph, sampler, n_train, n_warm=10, n_steps=50):
     opt = torch.optim.Adam(model.parameters(), lr=0.01)
     dev = graph.K.device
     for i in range(n_warm + n_steps):
